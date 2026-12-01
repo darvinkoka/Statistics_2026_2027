@@ -35,7 +35,7 @@
 #       for example:
 #       sd(patients$HEIGHT,na.rm=TRUE)
 
-setwd("C:/Users/giuli/Desktop/Statistics 2024/Lab 2")
+setwd("~/Documents/PhD/DIDATTICA/Statistics_2026_2027/Lab 2")
 
 # Import data
 patients=read.table('patients.txt',header=TRUE)
@@ -60,7 +60,7 @@ table(SEX)
 summary(HEIGHT)
 # We have many NA! Use the argument na.rm=TRUE to compute location and dispersion parameters...
 sd(HEIGHT,na.rm=TRUE)
-
+sd(HEIGHT)
 # Histogram
 x11()
 hist(HEIGHT,prob=TRUE,xlab='Height',main='Histogram HEIGHT')
@@ -142,7 +142,7 @@ hist(WEIGHT[SEX=='male'],prob=TRUE,xlab='Weight',main='Histogram WEIGHT Males',
 
 # Boxplot
 x11()
-boxplot(WEIGHT~SEX,col=c('pink','lightblue'),ylab='Height',main='Boxplot WEIGHT')
+boxplot(WEIGHT~SEX,col=c('pink','lightblue'),ylab='Weight',main='Boxplot WEIGHT')
 # Both distributions are symmetric
 # There are some outliers with high weight
 # Men tend to have a weight higher than women
@@ -223,9 +223,10 @@ pairs(record,main='Scatter plot Running records') # Same plot...
 #install.packages('rgl') 
 
 # Plot 3D
+options(rgl.useNULL = TRUE, rgl.printRglwidget = TRUE)
 library(rgl)
 plot3d(record[,1],record[,2],record[,3],xlab='100 metres',ylab='200 metres',zlab='400 metres')
-
+graphics.off()
 # Boxplot
 x11()
 boxplot(record,ylab='records',main='Boxplot Running records')
@@ -241,6 +242,7 @@ bx
 outliers=bx$out
 outliers_group=bx$group
 rownames(record)
+
 
 rownames(record)[which(record[,outliers_group[1]]==outliers[1])]
 rownames(record)[which(record[,outliers_group[2]]==outliers[2])]
