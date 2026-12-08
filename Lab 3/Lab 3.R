@@ -37,7 +37,7 @@
 # Consider n=10 (small number) random variables distributed as a Normal 
 # with mean 150 (that we suppose UNKNOWN) and variance 9 (that we suppose KNOWN). 
 
-setwd("C:/Users/giuli/Desktop/Statistics 2024/Lab 3")
+setwd("~/Documents/PhD/DIDATTICA/Statistics_2026_2027/Lab 3")
 
 set.seed(120)
 
@@ -50,7 +50,7 @@ sigma=3 # KNOWN
 data.sim=rnorm(n,mean=mu,sd=sigma)
 data.sim
 
-# Compute the confidence interval with level 95%
+# Compute the confidence interval with level 99%
 alpha=0.01
 z.alpha=qnorm(1-alpha/2)
 sample.mean=mean(data.sim)
@@ -96,7 +96,7 @@ sum(inside)/Nsim
 # we can perform a z-test with the following command:
 
 library(BSDA)
-z.test(data.sim, mu=150, sigma.x=3, alternative='two.sided', conf.level=0.95)
+z.test(data.sim, mu=150, sigma.x=3, alternative='two.sided', conf.level=0.99)
 
 ##############
 # EXERCISE 2 #
@@ -137,6 +137,7 @@ shapiro.test(m400)
 # Compute the CI of level 99%
 alpha=0.01
 n=length(m400)
+##!!!! WARNING: notation different from the tables!!!!
 quantile=qt(1-alpha/2,n-1) #unknow variance but normality
 sample.mean=mean(m400)
 sample.sd=sd(m400)
@@ -186,6 +187,7 @@ x11()
 qqnorm(Temperature,main='Q-Q plot Temperature')
 qqline(Temperature,lwd=2,col='red')
 
+
 # Shapiro-Wilk test for normality
 # H0: data comes from a normal distribution
 shapiro.test(Temperature)
@@ -227,6 +229,7 @@ p.value
 
 # NOTE: the t-test (and the confidence interval) can be done automatically by R
 t.test(Temperature,mu=98.6,alternative='two.sided',conf.level=0.95)
+z.test(Temperature, mu=98.6, sigma.x=sample.sd, alternative='two.sided', conf.level=0.95)
 
 detach(data)
 

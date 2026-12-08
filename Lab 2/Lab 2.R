@@ -122,6 +122,7 @@ outliers
 
 # Try to remove the two lower outliers (not realistic values)
 outliers.index2=which((WEIGHT<boxplot(WEIGHT[SEX=='male'],plot=FALSE)$stats[1])&(SEX=='male'))
+outliers.index3=which(WEIGHT %in% outliers) 
 patients.sel.sel=patients.sel[-outliers.index2,]
 
 detach(patients.sel)
@@ -151,9 +152,9 @@ boxplot(WEIGHT~SEX,col=c('pink','lightblue'),ylab='Weight',main='Boxplot WEIGHT'
 # Consider all variables
 # Select patients without NA in all the three variables
 index=which((!is.na(AGE))&(!is.na(WEIGHT))&(!is.na(HEIGHT)))
-patients.not.na=patients.sel[index,]
+patients.not.na=patients.sel.sel[index,]
 
-detach(patients.sel)
+detach(patients.sel.sel)
 attach(patients.not.na)
 
 x11()
