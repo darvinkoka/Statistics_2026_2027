@@ -1,3 +1,6 @@
+cat('\014')
+rm(list = ls())
+graphics.off()
 ###############################################
 ##             STATISTICS                    ##
 ###############################################
@@ -15,7 +18,7 @@
 ###  LINEAR REGRESSION     ###
 ##############################
 
-setwd("C:/Users/giuli/Desktop/Statistics 2025/Lab 4")
+setwd("~/Documents/PhD/DIDATTICA/Statistics_2026_2027/Lab 4")
 
 ##############
 # EXERCISE 1 #
@@ -25,9 +28,9 @@ data = read.table(file='AppendiceA.txt', header = T)
 dim(data)
 str(data)
 
-x11()
+quartz()
 pairs(data[,2:4],col = ifelse( data$Sex == 'F', 'pink', 'royalblue'))
-
+graphics.off()
 
 # We want to see if there is a linear relationship between Weight
 # (variable data$Weight, which we will call Y) and the Cholesterol
@@ -36,22 +39,24 @@ pairs(data[,2:4],col = ifelse( data$Sex == 'F', 'pink', 'royalblue'))
 
 
 # let's graphically analyze the relationship between the two 
-x11()
+quartz()
 plot( data$Cholesterol, data$Weight, pch = 16, xlab = 'Cholesterol', ylab = 'Weight' )
-x11()
+graphics.off()
+
+quartz()
 plot( data$Cholesterol, data$Weight, pch = 16, xlab = 'Cholesterol', ylab = 'Weight',
       col = ifelse( data$Sex == 'F', 'pink', 'royalblue' ) )
 legend( 'bottomright', fill = c( 'pink', 'royalblue' ), legend = c( 'Females', 'males' ) )
-
+graphics.off()
 # We only want to study males, so we isolate them
 # and build a new data.frame
 males = data[ which(data$Sex == 'M' ), ]
 
 # review the graph, considering only males
-x11()
+quartz()
 plot( males$Cholesterol, males$Weight, pch = 16, xlab = 'Cholesterol', ylab = 'Weight',
       col = 'royalblue')
-
+graphics.off()
 
 #Regression is a method of estimating the numerical relationship between variables
 #We are interested in how well one variable can be used to predict another
@@ -71,10 +76,10 @@ attach(males)
 regression = lm ( Weight ~ Cholesterol) 
 
 # Now let's draw the line on the scatterplot
-x11()
+quartz()
 plot( Cholesterol, Weight, ylab = "Weight", xlab = "Cholesterol", pch = 19 )
 abline( regression, col = "red", lwd = 2 )
-
+graphics.off()
 # In R, through the summary () command, you get a lot of information on the built model
 
 summary( regression )
@@ -120,10 +125,10 @@ res
 
 shapiro.test(res)
 
-x11()
+quartz()
 par(mfrow=c(2,2))
 plot(regression)
-
+graphics.off()
 # STANDARDIZATION OF RESIDUALS
 # This procedure allows you to analyze the behavior of residuals.
 # Standardized residuals are obtained by dividing
@@ -170,7 +175,7 @@ w.conf.int
 
 
 # Plot estimates of Weight, confidence intervals
-x11()
+quartz()
 plot(Cholesterol,Weight,main='Scatterplot of Weight vs Cholesterol',lwd=2,
      xlab='Cholesterol', ylab='Weight')
 coef=regression$coef
@@ -178,7 +183,7 @@ chol=seq(min(Cholesterol),max(Cholesterol),length=100)
 lines(chol,coef[1]+coef[2]*chol,lwd=1,col='red')
 points(c0,w.pred$fit,col='green',lwd=2,cex=1)
 lines(c(c0, c0, c0),w.conf.int,lwd=2,col='blue')
-
+graphics.off()
 
 # We now build the confidence intervals for many values cholesterol,
 # creating confidence bands
@@ -186,7 +191,7 @@ n=1000
 
 chol.new=data.frame(Cholesterol=seq(160,230,len=n))
 
-w.pred=predict(result,chol.new,se.fit=TRUE)
+w.pred=predict(regression,chol.new,se.fit=TRUE)
 w.pred
 
 # Confidence interval for the mean of Weight in the new values of Cholesterol 
@@ -195,7 +200,7 @@ w.conf.int
 
 
 # Plot estimates of Weight, confidence intervals
-x11()
+quartz()
 matplot(chol.new$Cholesterol,w.conf.int,
         col=c('black','red','red'), type='l', lwd=2, lty=1,
         xlab='chol.new', ylab='Predicted Weight', main='Predicted Weight, with CI')
@@ -203,7 +208,7 @@ abline(coef[1],coef[2],lwd=2)
 legend(700, 31000, legend=c('Predicted Weight','CI'),
        col=c('black','red','red'), lwd=2, cex=0.85)
 points(Cholesterol,Weight,lwd=2,col='forestgreen') # Data 
-
+graphics.off()
 # PREDICTION INTERVALS
 
 # Prediction interval for the mean of Weight in the new values of Cholesterol 
@@ -212,7 +217,7 @@ w.pred.int
 
 
 # Plot estimates of Weight, confidence intervals
-x11()
+quartz()
 matplot(chol.new$Cholesterol,w.pred.int,
         col=c('black','red','red'), type='l', lwd=2, lty=1,
         xlab='chol.new', ylab='Predicted Weight', main='Predicted Weight, with PI')
@@ -220,7 +225,7 @@ abline(coef[1],coef[2],lwd=2)
 legend(700, 31000, legend=c('Predicted Weight','PI'),
        col=c('black','red','red'), lwd=2, cex=0.85)
 points(Cholesterol,Weight,lwd=2,col='forestgreen') #Data
-
+graphics.off()
 ##############
 # EXERCISE 2 #
 ##############
@@ -234,16 +239,16 @@ points(Cholesterol,Weight,lwd=2,col='forestgreen') #Data
 #             -> Normality and randomness of the errors ~ N(0, sigma^2)
 # parameters to estimate -> coefficients (beta_0, beta_C, beta_P), variability of the errors (sigma)
 
-x11()
+quartz()
 pairs(males[,2:4],pch = 16,col="royalblue")
 
 #We use the command lm that is for linear model
-regression = lm ( Weight ~ Cholesterol + Pressure) 
-
+regression = lm ( Weight ~ Cholesterol + Pressure)
+options(rgl.useNULL = TRUE, rgl.printRglwidget = TRUE)
 library(rgl)
 open3d()
 plot3d(regression)
-
+graphics.off()
 
 # In R, through the summary () command, you get a lot of information on the built model
 
@@ -251,10 +256,10 @@ summary( regression )
 
 # All the coefficients are significantly non-zero and the R-squared is higher than the model
 # without the Pressure variable. Let's check the residuals assumptions:
-
+quartz()
 par(mfrow=c(2,2))
 plot(regression)
-
+graphics.off()
 # We can observe that homoskedasticity and normality are realistic assumptions
 
 shapiro.test(regression$residuals) #normality accepted
@@ -293,7 +298,7 @@ Y=y1
 
 # Scatterplot of Y vs X
 
-x11()
+quartz()
 par(mfrow=c(2,2))
 plot(X,Y,main='Scatterplot of Y vs X, case 1', lwd=2,xlim=c(4,19),ylim=c(3,13),
      xlab=expression(x[1]), ylab=expression(y[1]))
@@ -370,7 +375,7 @@ summary(result4)
 # Add regression line to the plot
 coef4=result4$coef
 abline(coef4[1],coef4[2],col='red',lwd=2)
-
+graphics.off()
 # All the data are concentrated on the same X, 
 # except for one single observation with a different X 
 # (leverage point)
@@ -386,7 +391,7 @@ res3=result3$residuals
 res4=result4$residuals
 
 # Plot of residuals vs X, in the 4 cases
-x11()
+quartz()
 par(mfrow=c(2,2))
 plot(x1,res1,main='Residuals vs X, case 1',lwd=2,
      xlab='X',ylab='Residuals')
@@ -400,7 +405,7 @@ abline(h=0,lwd=2,col='red')
 plot(x4,res4,main='Residuals vs X, case 4',lwd=2,
      xlab='X',ylab='Residuals')
 abline(h=0,lwd=2,col='red')
-
+graphics.off()
 # Get fitted Y
 Y_hat1=result1$fitted.values
 Y_hat2=result2$fitted.values
@@ -408,7 +413,7 @@ Y_hat3=result3$fitted.values
 Y_hat4=result4$fitted.values
 
 # Plot of residuals vs fitted Y, in the 4 cases
-x11()
+quartz()
 par(mfrow=c(2,2))
 plot(Y_hat1,res1,main='Residuals vs fitted Y, case 1',lwd=2,
      xlab='Fitted Y',ylab='Residuals')
@@ -422,7 +427,7 @@ abline(h=0,lwd=2,col='red')
 plot(Y_hat4,res4,main='Residuals vs fitted Y, case 4',lwd=2,
      xlab='Fitted Y',ylab='Residuals')
 abline(h=0,lwd=2,col='red')
-
+graphics.off()
 ### What can I do to improve the fitting?
 
 ### CASE 2 : predictor = x2, response = y2
@@ -431,7 +436,7 @@ X=x2
 Y=y2
 
 # Scatterplot of Y vs X
-x11()
+quartz()
 plot(X,Y,main='Scatterplot of Y vs X, case 2', lwd=2,xlim=c(4,19),ylim=c(3,13),
      xlab=expression(x[2]), ylab=expression(y[2]))
 
@@ -446,7 +451,7 @@ summary(result2bis)
 coef2bis=result2bis$coef
 ascissa=seq(min(X),max(X),length=100)
 lines(ascissa,coef2bis[1]+coef2bis[2]*ascissa+coef2bis[3]*ascissa^2,col='red',lwd=2)
-
+graphics.off()
 # Perfect fit (it's not our aim-> it's just an example!)
 
 ### CASE 3 : predictor = x3, response = y3
@@ -455,16 +460,16 @@ X=x3
 Y=y3
 
 # Scatterplot of Y vs X
-x11()
+quartz()
 plot(X,Y,main='Scatterplot of Y vs X, case 3', lwd=2,xlim=c(4,19),ylim=c(3,13),
      xlab=expression(x[3]), ylab=expression(y[3]))
 
 # Delete the outlier from the dataset
 X=x3[y3<10]
 Y=y3[y3<10]
-
+graphics.off()
 # Scatterplot of Y vs X, without outlier
-x11()
+quartz()
 plot(X,Y,main='Scatterplot of Y vs X, case 3', lwd=2,xlim=c(4,19),ylim=c(3,13),
      xlab=expression(x[3]), ylab=expression(y[3]))
 
@@ -475,7 +480,7 @@ summary(result3bis)
 # Add regression line to the plot
 coef3=result3bis$coef
 abline(coef3[1],coef3[2],col='red',lwd=2)
-
+graphics.off()
 # Perfect fit (R2 is equal to 1)
 
 
@@ -485,7 +490,7 @@ X=x4
 Y=y4
 
 # Scatterplot of Y vs X
-x11()
+quartz()
 plot(X,Y,main='Scatterplot of Y vs X, case 4', lwd=2,xlim=c(4,19),ylim=c(3,13),
      xlab=expression(x[4]), ylab=expression(y[4]))
 
@@ -528,7 +533,7 @@ attach(data)
 
 # Scatterplot of Y vs X
 # Now we need a plot for each covariate!
-x11()
+quartz()
 par(mfrow=c(2,2))
 plot(Aluminum, Hardness_cement, main='Scatterplot of Hardness vs Aluminum', lwd=2, xlab='Aluminum', ylab='Hardness_cement')
 plot(Silicate, Hardness_cement, main='Scatterplot of Hardness vs Silicate', lwd=2, xlab='Silicato', ylab='Hardness_cement')
@@ -604,33 +609,33 @@ anova(result, result2)
 # Extract residuals and fitted Y
 res=result2$residuals
 Y_hat=result2$fitted.values
-
+graphics.off()
 # Residuals vs Aluminum
-x11()
+quartz()
 plot(Aluminum,res,main='Residuals vs Aluminum',lwd=2,
      xlab='Aluminum',ylab='Residuals')
 abline(h=0,lwd=2,col='red')
-
+graphics.off()
 # Residuals vs Silicate_bic
-x11()
+quartz()
 plot(Silicate_bic,res,main='Residuals vs Silicate_bic',lwd=2,
      xlab='Silicate_bic',ylab='Residuals')
 abline(h=0,lwd=2,col='red')
-
+graphics.off()
 # Residuals vs fitted Y (Hardness_cement)
-x11()
+quartz()
 plot(Y_hat,res,main='Residuals vs fitted Y', lwd=2,
      xlab='Fitted Y', ylab='Residuals')
 abline(h=0, lwd=2,col='red')
-
+graphics.off()
 # - The residuals are homoscedastic (same variance)
 # - No trends 
 
 # Q-Q plot of residuals
-x11()
+quartz()
 qqnorm(res,main='QQ-plot of residuals')
 qqline(res,lwd=2,col='red')
-
+graphics.off()
 # Shapiro-Wilk test for normality
 shapiro.test(res)
 
